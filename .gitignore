@@ -51,6 +51,8 @@ coverage.xml
 
 # Virtual environments
 venv/
+.venv/
+.venv.bak/
 env/
 ENV/
 env.bak/

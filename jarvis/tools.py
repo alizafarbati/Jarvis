@@ -235,7 +235,7 @@ class FileTools:
             if not p.exists():
                 return ToolResult(False, f"File not found: {path}")
 
-            content = p.read_text()
+            content = p.read_text(encoding="utf-8", errors="replace")
             lines = content.split('\n')[:max_lines]
 
             console.print(f"[cyan]Contents of {p}:[/cyan]")
@@ -263,7 +263,7 @@ class FileTools:
             if not any(str(p).startswith(str(allowed.resolve())) for allowed in ALLOWED_DIRS):
                 return ToolResult(False, f"Access denied: path must be within Documents, Downloads, or Desktop")
             p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(content)
+            p.write_text(content, encoding="utf-8")
             return ToolResult(True, f"Written to {p}")
         except PermissionError:
             return ToolResult(False, "Permission denied: cannot write to that location")
