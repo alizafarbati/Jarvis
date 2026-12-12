@@ -26,7 +26,9 @@ jobs:
 
       - name: Install system audio libs (macOS)
         if: runner.os == 'macOS'
-        run: brew install portaudio espeak
+        run: |
+          brew install portaudio
+          brew install espeak-ng || echo "espeak-ng unavailable; CI tests do not require TTS"
 
       - name: Setup Python
         if: ${{ hashFiles('**/requirements*.txt', '**/pyproject.toml', '**/setup.py') != '' }}
